@@ -1,0 +1,137 @@
+{
+  "info": {
+    "name": "User Collection",
+    "_postman_id": "user-collection-123",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Me",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/users/me"
+      }
+    },
+    {
+      "name": "Update Me",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/users/me",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Updated Name\", \"bio\": \"Hello\"}"
+        }
+      }
+    },
+    {
+      "name": "Delete Me",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/users/me"
+      }
+    },
+    {
+      "name": "Admin: Get Users",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/users"
+      }
+    },
+    {
+      "name": "Admin: Create User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Ali\", \"email\": \"ali@example.com\", \"password\": \"123456\", \"role\": \"user\"}"
+        }
+      }
+    },
+    {
+      "name": "Admin: Get User by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/users/{userId}"
+      }
+    },
+    {
+      "name": "Admin: Update User by ID",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/users/{userId}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"role\": \"admin\"}"
+        }
+      }
+    },
+    {
+      "name": "Admin: Delete User by ID",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/users/{userId}"
+      }
+    }
+  ]
+}
